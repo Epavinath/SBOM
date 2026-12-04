@@ -1,0 +1,6 @@
+cdxgen-windows-amd64 -o sbom.json
+(Get-Content bom.json | ConvertFrom-Json).components.Count
+(Get-Content sbom.json | ConvertFrom-Json).components | Select-Object name, version
+
+ $bom = Get-Content .\sbom.json -Raw | ConvertFrom-Json
+ $bom.components |Select-Object name, version, type, purl,@{n='license'; e={ ($_.licenses.license.id) -join '; ' }} | Export-Csv .\sbom.csv -NoTypeInformation -Encoding UTF8
