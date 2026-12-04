@@ -1,0 +1,9 @@
+> winget install AquaSecurity.Trivy
+
+###Step 1: Close this PowerShell window completely
+###Step 2: Open a new one inside your project folder
+Open the folder in File Explorer, click the address bar, type powershell, press Enter.
+###Step 3: Confirm it works now
+
+> trivy --version
+> trivy sbom sbom.json
